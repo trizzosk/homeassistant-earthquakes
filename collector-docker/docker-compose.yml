@@ -1,0 +1,13 @@
+services:
+  earthquake-mqtt:
+    container_name: earthquake-mqtt
+    restart: unless-stopped
+    build: .
+    environment:
+      MQTT_BROKER: 192.168.256.256
+    networks:
+      - mqtt
+
+networks:
+  mqtt:
+    external: true
